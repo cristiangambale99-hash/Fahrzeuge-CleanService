@@ -2362,28 +2362,27 @@ function aModal(){
 /* ---------- Kontrollen (Quartalskontrolle der Flotte, früher Flottenmanagement) ---------- */
 const KO_SECTIONS=[
  {id:'aussen',title:'1. Carrosserie / Aussen (Rundgang)',note:'Rundgang ums Fahrzeug – bei jedem Punkt ist ein Foto möglich.',items:[
-  {key:'front',label:'Front',type:'voll'},{key:'front_stossstange',label:'Front Stossstange',type:'voll'},{key:'motorhaube',label:'Motorhaube',type:'voll'},
-  {key:'fahrerseite_vorne',label:'Fahrerseite vorne (Tür, Kotflügel)',type:'voll'},{key:'fahrerseite_hinten',label:'Fahrerseite hinten (Tür, Kotflügel)',type:'voll'},
-  {key:'beifahrerseite_vorne',label:'Beifahrerseite vorne',type:'voll'},{key:'beifahrerseite_hinten',label:'Beifahrerseite hinten',type:'voll'},
+  {key:'front_stossstange',label:'Front Stossstange',type:'voll'},{key:'motorhaube',label:'Motorhaube',type:'voll'},
+  {key:'fahrerseite_vorne',label:'Fahrerseite vorne (Tür, Kotflügel, Seitenscheibe)',type:'voll'},{key:'fahrerseite_hinten',label:'Fahrerseite hinten (Tür, Kotflügel)',type:'voll'},
+  {key:'beifahrerseite_vorne',label:'Beifahrerseite vorne (Tür, Kotflügel, Seitenscheibe)',type:'voll'},{key:'beifahrerseite_hinten',label:'Beifahrerseite hinten',type:'voll'},
   {key:'heck',label:'Heck',type:'voll'},{key:'heck_stossstange',label:'Heck Stossstange',type:'voll'},{key:'dach',label:'Dach',type:'voll'},
-  {key:'windschutzscheibe',label:'Windschutzscheibe',type:'voll'},{key:'seitenscheiben',label:'Seitenscheiben',type:'voll'},{key:'spiegel',label:'Spiegel links/rechts',type:'voll'},
+  {key:'windschutzscheibe',label:'Windschutzscheibe',type:'voll'},{key:'spiegel',label:'Spiegel links/rechts',type:'voll'},
   {key:'beleuchtung',label:'Beleuchtung vorne/hinten',type:'zustand_defekt'},{key:'reifen',label:'Reifen/Felgen (alle 4)',type:'zustand_defekt'},
-  {key:'logo_vollstaendig',label:'Logo/Beschriftung vollständig & unbeschädigt',type:'zustand_fehlt'},{key:'logo_lesbar',label:'Logo/Beschriftung lesbar (nicht verblasst/zerkratzt)',type:'zustand'},
+  {key:'logo_vollstaendig',label:'Logo/Beschriftung vollständig & unbeschädigt',type:'zustand_fehlt'},
   {key:'aussen_sauber',label:'Fahrzeug allgemein sauber (aussen)',type:'zustand'}]},
  {id:'innen',title:'2. Innenraum',note:'',items:[
   {key:'sitze',label:'Sitze/Polster',type:'zustand_defekt'},{key:'bodenbelag',label:'Bodenbelag/Teppich',type:'zustand'},{key:'armaturen',label:'Armaturen & Bedienelemente',type:'zustand_defekt'},
   {key:'innenraum_sauber',label:'Innenraum sauber',type:'zustand'},{key:'geruch',label:'Auffälliger Geruch',type:'zustand'}]},
  {id:'material',title:'3. Material / Geräte (Kernausstattung)',note:'Fokus auf die wertvollen Kerngeräte; übriges Kleinmaterial wird nicht separat kontrolliert.',items:[
   {key:'industriestaubsauger',label:'Industriestaubsauger',type:'voll',opt:1},{key:'normaler_sauger',label:'Normaler Sauger',type:'voll',opt:1},{key:'wassersauger',label:'Wassersauger',type:'voll',opt:1},
-  {key:'blockmaschine',label:'Blockmaschine',type:'voll',opt:1},{key:'trittteller',label:'– Trittteller',type:'zustand_fehlt',ind:1,opt:1},{key:'buerste',label:'– Bürste',type:'zustand_fehlt',ind:1,opt:1},
+  {key:'blockmaschine',label:'Blockmaschine',type:'voll',opt:1},{key:'trittteller',label:'– Trittteller und Bürste',type:'zustand_fehlt',ind:1,opt:1},
   {key:'hochdruckreiniger',label:'Hochdruckreiniger',type:'voll',opt:1},{key:'hd_zubehoer',label:'– Zubehör komplett (Schlauch, Lanze, Düsen)',type:'zustand_fehlt',ind:1,opt:1},
   {key:'header_sicherheit',type:'header',label:'Arbeitssicherheit'},
   {key:'sicherheitsgurt',label:'Sicherheitsgstelli / Auffanggurt',type:'voll',exp:1,opt:1},{key:'hoehensicherung',label:'Höhensicherungsgerät 1.80 m',type:'voll',exp:1,opt:1},{key:'helm',label:'Helm – 2 Stk.',type:'voll',opt:1},
-  {key:'header_leitern',type:'header',label:'Leitern'},{key:'alu_leiter',label:'Alu-Stufenstehleiter – 2 Stk.',type:'voll',opt:1}]},
+  {key:'header_leitern',type:'header',label:'Leitern'},{key:'alu_leiter',label:'Alu-Stufenstehleiter – 2 Stk.',type:'voll',opt:1},{key:'alu_klappleiter',label:'Alu-Klappleiter – 1 Stk.',type:'voll',opt:1}]},
  {id:'doku',title:'4. Dokumente & Administratives',note:'Kann im Sitzen im Fahrzeug erledigt werden – gleicher Kontrollgang wie Innenraum.',items:[
   {key:'parkkarte',label:'Blaue Parkkarte',type:'vorhanden_fehlt'},{key:'fahrzeugausweis',label:'Fahrzeugausweis',type:'vorhanden_fehlt'},{key:'unfallprotokoll',label:'Unfallprotokoll',type:'vorhanden_fehlt'},
-  {key:'servicebuechlein',label:'Servicebüchlein/-nachweis',type:'vorhanden_fehlt'},{key:'kilometerstand',label:'Kilometerstand',type:'zahl'},{key:'service_faellig',label:'Service fällig',type:'ja_nein'},
-  {key:'erste_hilfe',label:'Erste-Hilfe-Set',type:'vorhanden_fehlt'},{key:'warndreieck',label:'Warndreieck',type:'vorhanden_fehlt'}]}
+  {key:'servicebuechlein',label:'Servicebüchlein/-nachweis',type:'vorhanden_fehlt'},{key:'kilometerstand',label:'Kilometerstand',type:'zahl'}]}
 ];
 const KO_OPT={voll:['Sehr gut','Gut','Genügend','Ungenügend','Defekt','Fehlt'],zustand:['Sehr gut','Gut','Genügend','Ungenügend'],zustand_defekt:['Sehr gut','Gut','Genügend','Ungenügend','Defekt'],zustand_fehlt:['Sehr gut','Gut','Genügend','Ungenügend','Fehlt'],vorhanden_fehlt:['Vorhanden','Fehlt'],ja_nein:['Ja','Nein']};
 const KO_GOOD={voll:'Gut',zustand:'Gut',zustand_defekt:'Gut',zustand_fehlt:'Gut',vorhanden_fehlt:'Vorhanden',ja_nein:'Nein'};
